@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A top-up game category or digital item containing bounded package options.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "slug": { "type": "string", "maxLength": 120, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["topup", "membership", "pass", "likes", "voucher"] },
+        "server": { "type": "string", "enum": ["BD", "ID", "Global"] },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "badge": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 600 },
+        "instructions": { "type": "string", "maxLength": 800 },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "packages": { "type": "array", "description": "Bounded list (max 20) of purchasable packages with id, label, amountText, price, bonusText, popular." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "subtitle", "category", "server", "imageUrl", "description", "instructions", "featured", "active", "sortOrder", "packages", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer top-up order record with payment details and fulfillment lifecycle.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderCode": { "type": "string", "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 160 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "customerPhone": { "type": "string", "maxLength": 20, "pattern": "^[0-9+\\-\\s]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 120 },
+        "server": { "type": "string", "enum": ["BD", "ID", "Global"] },
+        "packageId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "packageLabel": { "type": "string", "maxLength": 120 },
+        "price": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "totalAmount": { "type": "number" },
+        "playerUid": { "type": "string", "maxLength": 24, "pattern": "^[a-zA-Z0-9_]+$" },
+        "paymentMethod": { "type": "string", "enum": ["bKash", "Nagad", "Rocket"] },
+        "senderNumber": { "type": "string", "maxLength": 20, "pattern": "^[0-9+\\-]+$" },
+        "trxId": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["pending", "processing", "completed", "cancelled"] },
+        "deliveryRef": { "type": "string", "maxLength": 120 },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderCode", "userId", "userEmail", "customerName", "customerPhone", "productId", "productName", "server", "packageId", "packageLabel", "price", "quantity", "totalAmount", "playerUid", "paymentMethod", "senderNumber", "trxId", "status", "deliveryRef", "adminNote", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront configuration including payment numbers, notice text, and support channels.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 180 },
+        "noticeText": { "type": "string", "maxLength": 300 },
+        "noticeActive": { "type": "boolean" },
+        "bkashNumber": { "type": "string", "maxLength": 20, "pattern": "^[0-9+\\-]+$" },
+        "nagadNumber": { "type": "string", "maxLength": 20, "pattern": "^[0-9+\\-]+$" },
+        "rocketNumber": { "type": "string", "maxLength": 20, "pattern": "^[0-9+\\-]+$" },
+        "whatsappNumber": { "type": "string", "maxLength": 20, "pattern": "^[0-9+\\-]+$" },
+        "telegramUrl": { "type": "string", "maxLength": 200 },
+        "facebookUrl": { "type": "string", "maxLength": 200 },
+        "supportHours": { "type": "string", "maxLength": 80 },
+        "deliveryMode": { "type": "string", "enum": ["manual", "api"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopName", "tagline", "noticeText", "noticeActive", "bkashNumber", "nagadNumber", "rocketNumber", "whatsappNumber", "telegramUrl", "facebookUrl", "supportHours", "deliveryMode", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile isolated to owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "photoURL", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Allowlist marker document granting admin privileges to a user UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public customer review containing no PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "productName": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "authorName", "productName", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable top-up catalog; admin-only writes."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Top-up orders owned by customer userId; readable by owner and admin; admin fulfills."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public store configuration document (store); admin-only writes."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile strictly readable by owner or admin."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role allowlist managed by bootstrapped/existing admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public non-PII customer reviews."
+    }
+  }
+}

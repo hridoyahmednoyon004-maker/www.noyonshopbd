@@ -1,0 +1,6 @@
+{
+  "name": "Noyon Shop BD",
+  "description": "Bangladesh Free Fire diamond top-up, weekly & monthly memberships, level up passes, and ID likes with bKash, Nagad & Rocket checkout and admin order fulfillment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
